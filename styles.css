@@ -134,10 +134,10 @@ select {
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    border: 1px solid rgba(25, 169, 116, 0.28);
+    border: 1px solid rgba(238, 165, 31, 0.28);
     border-radius: 999px;
-    color: var(--accent-dark);
-    background: rgba(25, 169, 116, 0.08);
+    color: var(--amber);
+    background: rgba(238, 165, 31, 0.2);
     font-size: 13px;
     font-weight: 700;
 }

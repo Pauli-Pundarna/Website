@@ -10,12 +10,15 @@ function showToast(message) {
 document.querySelectorAll("[data-download]").forEach((button) => {
     button.addEventListener("click", () => {
         const fileName = button.dataset.download;
+        const isRealDownload = button.hasAttribute("href");
         command.textContent = fileName.endsWith(".dmg")
             ? `open ${fileName}`
             : fileName.endsWith(".exe")
                 ? `start ${fileName}`
                 : `chmod +x ${fileName} && ./${fileName}`;
-        showToast(`${fileName} download placeholder triggered.`);
+        showToast(isRealDownload
+            ? `Downloading ${fileName}…`
+            : `${fileName} download placeholder triggered.`);
     });
 });
 

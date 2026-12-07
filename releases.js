@@ -1,0 +1,78 @@
+/*
+ * ELF release data — the ONLY place version numbers live.
+ *
+ * To publish a new version:
+ *   1. Copy the first entry below, paste it at the TOP of the list.
+ *   2. Change version, channel, date, summary and notes.
+ *   3. Update the downloads (file path, size, status) for that version.
+ *
+ * The newest release is always the first entry. Everything on the page
+ * (hero, version strip, download buttons, install command, release notes,
+ * build status, release detail popup) is generated from this list by script.js.
+ *
+ * Fields per release:
+ *   version, channel, date (YYYY-MM-DD), summary
+ *   notes:       list of changes. Each has type, title, text and optional
+ *                "details" (bullet points shown in the release detail popup).
+ *   knownIssues: optional list of strings shown in the popup.
+ *   downloads:   per platform { file, size, status, requires }.
+ *                A download without "file" shows as "Coming soon".
+ *   commit:      short git hash (first 7 characters) of the app source the
+ *                build was made from. Get it with: git log -1 --format=%h
+ *   checksum:    SHA-256 fingerprint of the main installer, or null.
+ *                Get it with: shasum -a 256 path/to/installer.dmg
+ *
+ * Note types: "New", "Fix", "Release", "Change" (any short word works).
+ * Download status: "Released", "Testing", or "Unreleased".
+ */
+window.ELF_RELEASES = [
+    {
+        version: "1.0.1",
+        channel: "Public Alpha",
+        date: "2026-12-07",
+        commit: "3c5ee32",
+        summary: "First public build of ELF: a working macOS prototype with working audio playback.",
+        notes: [
+            {
+                type: "New",
+                title: "Working macOS prototype",
+                text: "First version of ELF that can be downloaded, installed and run on a Mac.",
+                details: [
+                    "Native macOS (Swift) application.",
+                    "Distributed as a DMG installer for public testing.",
+                    "Introduced in version 1.0.1."
+                ]
+            },
+            {
+                type: "New",
+                title: "Working audio playback",
+                text: "ELF can now play audio back through your selected output device.",
+                details: [
+                    "Audio playback works end to end in the prototype.",
+                    "Introduced in version 1.0.1."
+                ]
+            }
+        ],
+        knownIssues: [
+            "The app is not yet signed by Apple. On first launch, right-click the app and choose Open."
+        ],
+        downloads: {
+            macos:   { file: "ELF-Installer-DMG/ELF-1.0.1-alpha-macOS.dmg", size: "756 KB", status: "Testing", requires: "macOS 13 or later" },
+            windows: { status: "Unreleased", requires: "Windows 10 or later" },
+            linux:   { status: "Unreleased" }
+        },
+        checksum: "de7a061b446bb70f44d039f6258e5a42e2c792343a38d2c34dbadd481d8d0581"
+    },
+    {
+        version: "1.0.0",
+        channel: "Early Alpha",
+        date: "2026-08-25",
+        summary: "Internal testing build.",
+        notes: [
+            { type: "Release", title: "Preset launcher", text: "Clean, Deep, Robot, Whisper, and Radio voice profiles." },
+            { type: "Fix", title: "Audio setup checks", text: "Detects missing virtual device permissions before first use." },
+            { type: "Release", title: "Linux package", text: "Early AppImage build for compatibility testing." }
+        ],
+        downloads: {}
+    }
+];

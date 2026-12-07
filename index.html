@@ -25,7 +25,7 @@
         <main id="top">
             <section class="hero" aria-labelledby="hero-title">
                 <div>
-                    <span class="eyebrow">Testing phase: ELF 1.0.0 Early Alpha</span>
+                    <span class="eyebrow" data-release="eyebrow"></span>
                     <h1 id="hero-title">Install ELF and start shaping your voice.</h1>
                     <p class="hero-copy">A launch-ready wireframe for the ELF voice changer release site, focused on downloads, setup steps, version notes, and fast troubleshooting for new users.</p>
                     <div class="hero-actions">
@@ -33,8 +33,9 @@
                         <a class="button secondary" href="#install">View install guide</a>
                     </div>
                     <div class="release-strip" aria-label="Release details">
-                        <span><strong>Version</strong> 1.0.0 Early Alpha</span>
-                        <span><strong>Updated</strong> Aug 25, 2026</span>
+                        <span><strong>Version</strong> <span data-release="version"></span></span>
+                        <span><strong>Updated</strong> <span data-release="date"></span></span>
+                        <span data-release="commit-wrap"><strong>Build</strong> <code class="mono-chip" data-release="commit"></code></span>
                         <span><strong>Platforms</strong> macOS, Windows, Linux</span>
                     </div>
                 </div>
@@ -68,44 +69,44 @@
             <section id="downloads" aria-labelledby="downloads-title">
                 <div class="section-heading">
                     <h2 id="downloads-title">Downloads</h2>
-                    <p>Select a platform package. The buttons currently simulate the release download flow and can later point to real installer files.</p>
+                    <p>Select a platform package for the latest ELF build.</p>
                 </div>
 
                 <div class="download-grid">
-                    <article class="card download-card">
+                    <article class="card download-card" data-platform="macos">
                         <span class="platform-icon">mac</span>
                         <h3>macOS</h3>
                         <p>Universal installer for Apple silicon and Intel Macs. Includes the ELF virtual audio device setup.</p>
                         <div class="download-meta">
                             <span class="tag">DMG</span>
-                            <span class="tag">756 KB</span>
+                            <span class="tag" data-size></span>
                             <span class="tag">macOS 13+</span>
                         </div>
-                        <a class="button green" href="ELF-Installer-DMG/ELF-Voice-Changer.dmg" download data-download="ELF-Voice-Changer.dmg">Download for macOS</a>
+                        <a class="button green" data-download>Download for macOS</a>
                     </article>
 
-                    <article class="card download-card">
+                    <article class="card download-card" data-platform="windows">
                         <span class="platform-icon">win</span>
                         <h3>Windows</h3>
                         <p>Signed setup package with driver prompts and first-run audio routing checks.</p>
                         <div class="download-meta">
                             <span class="tag">EXE</span>
-                            <span class="tag">142 MB</span>
+                            <span class="tag" data-size></span>
                             <span class="tag">Windows 10+</span>
                         </div>
-                        <button class="button green" data-download="ELF-1.0.0-alpha-Windows.exe">Download for Windows</button>
+                        <a class="button green" data-download>Download for Windows</a>
                     </article>
 
-                    <article class="card download-card">
+                    <article class="card download-card" data-platform="linux">
                         <span class="platform-icon">lin</span>
                         <h3>Linux</h3>
                         <p>AppImage build for testers, with manual audio bridge configuration notes.</p>
                         <div class="download-meta">
                             <span class="tag">AppImage</span>
-                            <span class="tag">119 MB</span>
+                            <span class="tag" data-size></span>
                             <span class="tag">Early Alpha</span>
                         </div>
-                        <button class="button green" data-download="ELF-1.0.0-alpha-Linux.AppImage">Download for Linux</button>
+                        <a class="button green" data-download>Download for Linux</a>
                     </article>
                 </div>
             </section>
@@ -140,7 +141,7 @@
                 </div>
 
                 <div class="command-box">
-                    <code id="install-command">open ELF-1.0.1-alpha-macOS.dmg</code>
+                    <code id="install-command"></code>
                     <button class="button secondary" id="copy-command" type="button">Copy command</button>
                 </div>
             </section>
@@ -148,43 +149,22 @@
             <section id="release-notes" aria-labelledby="release-title">
                 <div class="section-heading">
                     <h2 id="release-title">Release Notes</h2>
-                    <p>Placeholder release history for the launch page. Replace each item with final changelog entries when builds are published.</p>
+                    <p>Every change shipped in each ELF build, newest first. Select a change to see the full release details.</p>
                 </div>
 
                 <div class="release-layout">
                     <article class="card release-panel">
-                        <h3>ELF 1.0.1 Public Alpha</h3>
-                        <p>First public installer candidate with real-time presets, device routing, and onboarding checks.</p>
-                        <ul class="release-list">
-                            <li>
-                                <span class="release-badge">New</span>
-                                <div><strong>Public downloadable macOS prototype</strong><br><span>Public release of a downloadable version of the macOS (Swift) build.</span></div>
-                                <span>1.0.1</span>
-                            </li>
-                            <li>
-                                <span class="release-badge">Release</span>
-                                <div><strong>Preset launcher</strong><br><span>Clean, Deep, Robot, Whisper, and Radio voice profiles.</span></div>
-                                <span>1.0.0</span>
-                            </li>
-                            <li>
-                                <span class="release-badge">Fix</span>
-                                <div><strong>Audio setup checks</strong><br><span>Detects missing virtual device permissions before first use.</span></div>
-                                <span>1.0.0</span>
-                            </li>
-                            <li>
-                                <span class="release-badge">Release</span>
-                                <div><strong>Linux package</strong><br><span>Early AppImage build for compatibility testing.</span></div>
-                                <span>1.0.0</span>
-                            </li>
-                        </ul>
+                        <h3 data-release="title"></h3>
+                        <p data-release="summary"></p>
+                        <ul class="release-list" id="release-list"></ul>
                     </article>
 
                     <aside class="card status-panel" aria-label="Build status">
                         <h3>Build Status</h3>
-                        <div class="status-row"><span>macOS</span><span class="gray">Testing</span></div>
-                        <div class="status-row"><span>Windows</span><span class="warn">Unreleased</span></div>
-                        <div class="status-row"><span>Linux</span><span class="warn">Unreleased</span></div>
-                        <div class="status-row"><span>Release checksum</span><span class="warn">Unpublished</span></div>
+                        <div class="status-row"><span>macOS</span><span data-status="macos"></span></div>
+                        <div class="status-row"><span>Windows</span><span data-status="windows"></span></div>
+                        <div class="status-row"><span>Linux</span><span data-status="linux"></span></div>
+                        <div class="status-row"><span>Release checksum</span><span data-status="checksum"></span></div>
                     </aside>
                 </div>
             </section>
@@ -223,6 +203,46 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="release-dialog" id="release-dialog" aria-labelledby="release-dialog-title">
+        <div class="release-dialog-inner">
+            <header class="release-dialog-header">
+                <div>
+                    <span class="eyebrow" id="release-dialog-channel"></span>
+                    <h2 id="release-dialog-title"></h2>
+                    <p id="release-dialog-summary"></p>
+                </div>
+                <button class="dialog-close" type="button" aria-label="Close release details" data-close-dialog>&times;</button>
+            </header>
+
+            <dl class="release-facts" id="release-dialog-facts"></dl>
+
+            <div class="checksum-box" id="release-dialog-checksum-wrap">
+                <span class="checksum-label">SHA-256 checksum <span class="muted" id="release-dialog-checksum-file"></span></span>
+                <code id="release-dialog-checksum"></code>
+                <button class="button secondary" type="button" id="copy-checksum">Copy</button>
+            </div>
+
+            <h3>Changes in this version</h3>
+            <ol class="change-list" id="release-dialog-changes"></ol>
+
+            <div id="release-dialog-issues-wrap">
+                <h3>Known issues</h3>
+                <ul class="issue-list" id="release-dialog-issues"></ul>
+            </div>
+
+            <h3>Downloads</h3>
+            <div class="table-wrap">
+                <table class="download-table">
+                    <thead>
+                        <tr><th>Platform</th><th>File</th><th>Size</th><th>Requires</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="release-dialog-downloads"></tbody>
+                </table>
+            </div>
+        </div>
+    </dialog>
+    <script src="releases.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

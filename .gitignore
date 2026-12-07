@@ -3,4 +3,4 @@
 
 # Only publish the DMG from the installer folder
 ELF-Installer-DMG/*
-!ELF-Installer-DMG/ELF-Voice-Changer.dmg
+!ELF-Installer-DMG/*.dmg

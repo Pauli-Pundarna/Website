@@ -942,3 +942,33 @@ code {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Discontinued platforms */
+.download-card.discontinued {
+  background: var(--soft);
+}
+
+.download-card.discontinued > :not(h3),
+.download-card.discontinued h3 {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.download-card.discontinued h3 .discontinued-tag,
+.discontinued-tag {
+  vertical-align: middle;
+  font-size: 12px;
+}
+
+.download-card.discontinued .button.disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  background: transparent;
+  opacity: 1;
+}
+
+.discontinued-status {
+  color: var(--muted);
+  font-weight: 800;
+  text-decoration: line-through;
+}

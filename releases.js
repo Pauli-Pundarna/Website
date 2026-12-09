@@ -27,12 +27,50 @@
  */
 window.ELF_RELEASES = [
     {
+        version: "1.0.2",
+        channel: "Public Alpha",
+        date: "2026-12-09",
+        commit: null, // TODO: hash of the commit Voice-Changer-phase1.dmg was built from
+        summary: "Public build of ELF: a working macOS prototype with working audio playback.",
+        notes: [
+            {
+                type: "New",
+                title: "Switched language",
+                text: "The application has been moved from Swift to Python.",
+                details: [
+                    "Python based macOS application.",
+                    "Distributed as a DMG installer for public testing.",
+                    "Introduced in version 1.0.2."
+                ]
+            }
+        ],
+        knownIssues: [
+            "A few presets are similar to others."
+        ],
+        downloads: {
+            macos:   { file: "ELF-Installer-DMG/Voice-Changer-phase1.dmg", size: "15.2 MB", status: "Testing", requires: "macOS 13 or later" },
+            windows: { status: "Unreleased", requires: "Windows 10 or later" },
+            linux:   { status: "Discontinued" }
+        },
+        checksum: "b83f689a3a020939362057ce8776e103f1f9da958c9ac7c5b828f60293d34916"
+    },
+    {
         version: "1.0.1",
         channel: "Public Alpha",
         date: "2026-12-07",
         commit: null, // TODO: hash of the commit Voice-Changer-phase1.dmg was built from
         summary: "First public build of ELF: a working macOS prototype with working audio playback.",
         notes: [
+            {
+                type: "New",
+                title: "Switched language",
+                text: "The application has been moved from Swift to Python.",
+                details: [
+                    "Python based macOS application.",
+                    "Distributed as a DMG installer for public testing.",
+                    "Introduced in version 1.0.2."
+                ]
+            },
             {
                 type: "New",
                 title: "Working macOS prototype",

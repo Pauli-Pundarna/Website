@@ -23,14 +23,14 @@
  *                Get it with: shasum -a 256 path/to/installer.dmg
  *
  * Note types: "New", "Fix", "Release", "Change" (any short word works).
- * Download status: "Released", "Testing", or "Unreleased".
+ * Download status: "Released", "Testing", "Unreleased", or "Discontinued".
  */
 window.ELF_RELEASES = [
     {
         version: "1.0.2",
         channel: "Public Alpha",
         date: "2026-12-09",
-        commit: null, // TODO: hash of the commit Voice-Changer-phase1.dmg was built from
+        commit: "88528d2", // TODO: hash of the commit Voice-Changer-phase1.dmg was built from
         summary: "Public build of ELF: a working macOS prototype with working audio playback.",
         notes: [
             {
@@ -41,6 +41,15 @@ window.ELF_RELEASES = [
                     "Python based macOS application.",
                     "Distributed as a DMG installer for public testing.",
                     "Introduced in version 1.0.2."
+                ]
+            },
+            {
+                type: "Removed",
+                title: "Linux support discontinued",
+                text: "The planned Linux (AppImage) build has been dropped. ELF focuses on macOS and Windows.",
+                details: [
+                    "No Linux downloads will be published.",
+                    "Discontinued in version 1.0.2."
                 ]
             }
         ],

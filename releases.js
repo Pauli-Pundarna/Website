@@ -54,7 +54,7 @@ window.ELF_RELEASES = [
             }
         ],
         knownIssues: [
-            "The app is not yet signed by Apple. On first launch, right-click the app and choose Open."
+            "The app cannot access the devices microphone. Therefore audio playback is unavailable in current release."
         ],
         downloads: {
             macos:   { file: "ELF-Installer-DMG/ELF-1.0.1-alpha-macOS.dmg", size: "756 KB", status: "Testing", requires: "macOS 13 or later" },

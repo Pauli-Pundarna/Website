@@ -25,6 +25,7 @@ function installCommandFor(fileName) {
 function statusClass(status) {
     if (status === "Released") return "ok";
     if (status === "Testing") return "gray";
+    if (status === "Discontinued") return "discontinued-status";
     return "warn";
 }
 
@@ -47,6 +48,9 @@ function renderDownloads() {
         const button = card.querySelector("[data-download]");
         const sizeTag = card.querySelector("[data-size]");
 
+        const discontinued = download.status === "Discontinued";
+        card.classList.toggle("discontinued", discontinued);
+
         sizeTag.textContent = download.size || "";
         sizeTag.hidden = !download.size;
 
@@ -61,7 +65,7 @@ function renderDownloads() {
             button.removeAttribute("href");
             button.setAttribute("aria-disabled", "true");
             button.classList.add("disabled");
-            button.textContent = "Coming soon";
+            button.textContent = discontinued ? "Discontinued" : "Coming soon";
         }
 
         const status = card.dataset.platform;
@@ -234,7 +238,9 @@ document.querySelectorAll("[data-download]").forEach((button) => {
     button.addEventListener("click", (event) => {
         if (!button.hasAttribute("href")) {
             event.preventDefault();
-            showToast("This platform isn't available yet.");
+            showToast(button.closest(".discontinued")
+                ? "This platform has been discontinued."
+                : "This platform isn't available yet.");
             return;
         }
         const fileName = button.dataset.download;

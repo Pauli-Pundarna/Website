@@ -30,7 +30,7 @@ window.ELF_RELEASES = [
         version: "1.0.1",
         channel: "Public Alpha",
         date: "2026-12-07",
-        commit: "3c5ee32",
+        commit: null, // TODO: hash of the commit Voice-Changer-phase1.dmg was built from
         summary: "First public build of ELF: a working macOS prototype with working audio playback.",
         notes: [
             {
@@ -57,11 +57,11 @@ window.ELF_RELEASES = [
             "The app cannot access the devices microphone. Therefore audio playback is unavailable in current release."
         ],
         downloads: {
-            macos:   { file: "ELF-Installer-DMG/ELF-1.0.1-alpha-macOS.dmg", size: "756 KB", status: "Testing", requires: "macOS 13 or later" },
+            macos:   { file: "ELF-Installer-DMG/Voice-Changer-phase1.dmg", size: "15.2 MB", status: "Testing", requires: "macOS 13 or later" },
             windows: { status: "Unreleased", requires: "Windows 10 or later" },
             linux:   { status: "Unreleased" }
         },
-        checksum: "de7a061b446bb70f44d039f6258e5a42e2c792343a38d2c34dbadd481d8d0581"
+        checksum: "b83f689a3a020939362057ce8776e103f1f9da958c9ac7c5b828f60293d34916"
     },
     {
         version: "1.0.0",
